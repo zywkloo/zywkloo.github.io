@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">Absence versus Prohibition for withholding forbidden inputs</title>
+  <desc id="desc">Two-panel comparison showing Absence where a withheld secret is not mounted in the container or VM so reading fails with ENOENT, versus Prohibition where a secret remains on disk behind a Seatbelt deny rule that silently allows access if the path does not match the kernel canonical path.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a1a31"/>
+      <stop offset="100%" stop-color="#102748"/>
+    </linearGradient>
+    <marker id="arr-c" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M1 1 L10 6 L1 11 Z" fill="#5cd9ff"/>
+    </marker>
+    <marker id="arr-g" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M1 1 L10 6 L1 11 Z" fill="#4ade80"/>
+    </marker>
+    <marker id="arr-r" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M1 1 L10 6 L1 11 Z" fill="#f87171"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="500" rx="16" fill="url(#bg)"/>
+
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+    <text x="600" y="46" text-anchor="middle" font-size="27" font-weight="700" fill="#e6f7ff">Withholding a Secret: Absence vs. Prohibition</text>
+    <text x="600" y="74" text-anchor="middle" font-size="15" fill="#9ec5e5">Neither prevents lookup fallbacks (PATH, /usr/include) for missing build tools, but only Absence removes the secret from disk</text>
+  </g>
+
+  <!-- Left Panel: Absence -->
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+    <rect x="44" y="102" width="536" height="316" rx="16" fill="#0f2544" stroke="#4ade80" stroke-width="2"/>
+    <text x="312" y="138" text-anchor="middle" font-size="22" font-weight="700" fill="#dcfce7">Absence (VM / Container / RE Worker)</text>
+    <text x="312" y="162" text-anchor="middle" font-size="14" fill="#86efac">Forbidden file is never mounted into the process view</text>
+
+    <rect x="86" y="196" width="160" height="62" rx="10" fill="#183560" stroke="#5cd9ff" stroke-width="1.8"/>
+    <text x="166" y="233" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Process</text>
+
+    <rect x="296" y="196" width="240" height="62" rx="10" fill="#183560" stroke="#5cd9ff" stroke-width="1.8"/>
+    <text x="416" y="233" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">open("secret")</text>
+
+    <rect x="116" y="308" width="392" height="78" rx="12" fill="#113537" stroke="#4ade80" stroke-width="2"/>
+    <text x="312" y="341" text-anchor="middle" font-size="19" font-weight="700" fill="#dcfce7">ENOENT — Secret Cannot Be Read</text>
+    <text x="312" y="368" text-anchor="middle" font-size="14" fill="#86efac">Even if the caller swallows ENOENT, no secret exists to leak</text>
+
+    <path d="M246 227 H286" stroke="#5cd9ff" stroke-width="3" fill="none" marker-end="url(#arr-c)"/>
+    <path d="M416 258 V282 H312 V298" stroke="#4ade80" stroke-width="3" fill="none" marker-end="url(#arr-g)"/>
+  </g>
+
+  <!-- Right Panel: Prohibition -->
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+    <rect x="620" y="102" width="536" height="316" rx="16" fill="#0f2544" stroke="#ff9f6d" stroke-width="2"/>
+    <text x="888" y="138" text-anchor="middle" font-size="22" font-weight="700" fill="#ffe8dc">Prohibition (Host Seatbelt Deny Rules)</text>
+    <text x="888" y="162" text-anchor="middle" font-size="14" fill="#ffbeaa">Secret remains on disk; (allow default) relies on rule matching</text>
+
+    <rect x="652" y="188" width="172" height="58" rx="10" fill="#183560" stroke="#5cd9ff" stroke-width="1.8"/>
+    <text x="738" y="223" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">open("secret")</text>
+
+    <rect x="866" y="184" width="260" height="66" rx="10" fill="#2a2442" stroke="#c084fc" stroke-width="1.8"/>
+    <text x="996" y="213" text-anchor="middle" font-size="15" font-weight="700" fill="#f3e8ff">Rule matches kernel</text>
+    <text x="996" y="235" text-anchor="middle" font-size="15" font-weight="700" fill="#f3e8ff">canonical path?</text>
+
+    <rect x="652" y="308" width="214" height="82" rx="12" fill="#113537" stroke="#4ade80" stroke-width="2"/>
+    <text x="759" y="341" text-anchor="middle" font-size="17" font-weight="700" fill="#dcfce7">EPERM — Blocked</text>
+    <text x="759" y="366" text-anchor="middle" font-size="13" fill="#86efac">Logged to sender=="Sandbox"</text>
+
+    <rect x="892" y="308" width="236" height="82" rx="12" fill="#3b1d28" stroke="#f87171" stroke-width="2.5"/>
+    <text x="1010" y="339" text-anchor="middle" font-size="17" font-weight="700" fill="#fee2e2">Silent Allow (Leak)</text>
+    <text x="1010" y="363" text-anchor="middle" font-size="13" fill="#fecaca">Falls through to (allow default)</text>
+    <text x="1010" y="381" text-anchor="middle" font-size="13" fill="#fecaca">0 stderr warnings · 0 log entries</text>
+
+    <path d="M824 217 H856" stroke="#5cd9ff" stroke-width="3" fill="none" marker-end="url(#arr-c)"/>
+    <path d="M944 250 V278 H759 V298" stroke="#4ade80" stroke-width="3" fill="none" marker-end="url(#arr-g)"/>
+    <path d="M1044 250 V278 H1010 V298" stroke="#f87171" stroke-width="3" fill="none" marker-end="url(#arr-r)"/>
+
+    <text x="822" y="271" font-size="14" font-weight="700" fill="#86efac">yes</text>
+    <text x="1056" y="274" font-size="14" font-weight="700" fill="#fca5a5">no</text>
+  </g>
+
+  <!-- Footer callout -->
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+    <rect x="44" y="438" width="1112" height="40" rx="10" fill="#132c50" stroke="#335b8a" stroke-width="1"/>
+    <text x="600" y="463" text-anchor="middle" font-size="14" fill="#c7e2f8">Note: For missing required build inputs, symlinked execroots still fail silently when tools fall back to PATH, /usr/include, or host defaults.</text>
+  </g>
+</svg>
