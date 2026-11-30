@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
+  <title id="title">Honest Inputs, Silent Sandboxes</title>
+  <desc id="desc">Comparison of build caches and coding-agent evaluations converging on macOS Seatbelt canonical path matching, showing symlink and firmlink silent failures alongside expected denials.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="0.48" stop-color="#eef6f4"/>
+      <stop offset="1" stop-color="#fff6ed"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+    <marker id="arrow" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto">
+      <path d="M1 1 L11 7 L1 13 Z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#bg)"/>
+  <path d="M0 474 C180 434 310 520 460 480 C620 436 720 356 890 388 C1030 414 1110 502 1200 462 L1200 600 L0 600 Z" fill="#0f172a" opacity="0.055"/>
+  <path d="M62 84 H1138" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M62 520 H1138" stroke="#cbd5e1" stroke-width="1"/>
+
+  <g transform="translate(72 80)">
+    <text x="0" y="0" fill="#0f172a" font-family="Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="42" font-weight="800">Honest Inputs, Silent Sandboxes</text>
+    <text x="0" y="44" fill="#475569" font-family="Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="21" font-weight="600">Build caches, coding-agent evals, and why macOS Seatbelt fails open without warning.</text>
+  </g>
+
+  <!-- Left card: Build Cache -->
+  <g filter="url(#shadow)">
+    <rect x="64" y="196" width="302" height="196" rx="10" fill="#ffffff"/>
+    <rect x="64" y="196" width="302" height="8" rx="4" fill="#0f766e"/>
+    <text x="90" y="242" fill="#0f172a" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="800">Build Cache</text>
+    <text x="90" y="274" fill="#475569" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="16">declared inputs → key → artifact</text>
+    <rect x="86" y="294" width="258" height="32" rx="6" fill="#f1f5f9"/>
+    <text x="215" y="315" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Bazel · Buck2 · Pants · Gradle</text>
+    <rect x="86" y="338" width="258" height="32" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+    <text x="215" y="359" text-anchor="middle" fill="#b91c1c" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">undeclared read → stale hit</text>
+  </g>
+
+  <!-- Center focal card: Seatbelt Kernel Match -->
+  <g filter="url(#shadow)">
+    <rect x="424" y="176" width="352" height="236" rx="10" fill="#0f172a"/>
+    <rect x="446" y="204" width="308" height="44" rx="6" fill="#f8fafc"/>
+    <text x="600" y="232" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" font-weight="800">Seatbelt (allow default)</text>
+    <text x="600" y="278" text-anchor="middle" fill="#cbd5e1" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600">Matches kernel canonical path only</text>
+    <text x="454" y="308" fill="#fca5a5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">deny "/tmp/..."          → ignored</text>
+    <text x="454" y="332" fill="#5eead4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">deny "/private/tmp/..."  → EPERM</text>
+    <g font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">
+      <rect x="446" y="354" width="94" height="32" rx="5" fill="#14b8a6"/>
+      <text x="493" y="375" text-anchor="middle" fill="#ffffff">realpath</text>
+      <rect x="553" y="354" width="94" height="32" rx="5" fill="#f59e0b"/>
+      <text x="600" y="375" text-anchor="middle" fill="#111827">firmlinks</text>
+      <rect x="660" y="354" width="94" height="32" rx="5" fill="#ef4444"/>
+      <text x="707" y="375" text-anchor="middle" fill="#ffffff">0 logs</text>
+    </g>
+  </g>
+
+  <!-- Right card: Agent Eval -->
+  <g filter="url(#shadow)">
+    <rect x="834" y="196" width="302" height="196" rx="10" fill="#ffffff"/>
+    <rect x="834" y="196" width="302" height="8" rx="4" fill="#b45309"/>
+    <text x="860" y="242" fill="#0f172a" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="800">Agent Evaluation</text>
+    <text x="860" y="274" fill="#475569" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="16">task + base commit → score</text>
+    <rect x="856" y="294" width="258" height="32" rx="6" fill="#f1f5f9"/>
+    <text x="985" y="315" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">wteval · outer sandbox-exec</text>
+    <rect x="856" y="338" width="258" height="32" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+    <text x="985" y="359" text-anchor="middle" fill="#b91c1c" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">leaked answer → unearned pass</text>
+  </g>
+
+  <path d="M366 294 H412" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M834 294 H788" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g transform="translate(154 456)" font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+    <rect x="0" y="0" width="892" height="50" rx="8" fill="#ffffff" opacity="0.94"/>
+    <text x="446" y="31" text-anchor="middle" fill="#334155" font-size="17" font-weight="700">
+      <tspan>Resolve symlinks</tspan>
+      <tspan fill="#94a3b8">   /   </tspan>
+      <tspan>Strip /System/Volumes/Data</tspan>
+      <tspan fill="#94a3b8">   /   </tspan>
+      <tspan fill="#0f766e" font-weight="800">Probe expected denials</tspan>
+    </text>
+  </g>
+</svg>

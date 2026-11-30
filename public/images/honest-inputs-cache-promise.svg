@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" role="img" aria-labelledby="title desc">
+  <title id="title">How undeclared inputs break a build cache silently</title>
+  <desc id="desc">Flowchart showing declared inputs hashed into a cache key alongside undeclared inputs or drift read by the action without affecting the key, causing stale or poisoned cache hits with no error.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a1a31"/>
+      <stop offset="100%" stop-color="#102748"/>
+    </linearGradient>
+    <marker id="arr-cyan" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M1 1 L10 6 L1 11 Z" fill="#5cd9ff"/>
+    </marker>
+    <marker id="arr-coral" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M1 1 L10 6 L1 11 Z" fill="#ff8f6b"/>
+    </marker>
+    <marker id="arr-green" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M1 1 L10 6 L1 11 Z" fill="#4ade80"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="470" rx="16" fill="url(#bg)"/>
+
+  <g font-family="Inter, ui-sans-serif, system-ui, -apple-system, sans-serif">
+    <text x="600" y="48" text-anchor="middle" font-size="28" font-weight="700" fill="#e6f7ff">The Cache Promise — and How Undeclared Inputs Break It</text>
+    <text x="600" y="76" text-anchor="middle" font-size="16" fill="#9ec5e5">Same declared inputs → same cache key; anything read outside the key silently poisons reuse</text>
+  </g>
+
+  <!-- Node 1: Declared inputs -->
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+    <rect x="44" y="114" width="252" height="96" rx="14" fill="#132c50" stroke="#5cd9ff" stroke-width="2"/>
+    <text x="170" y="152" text-anchor="middle" font-size="20" font-weight="700" fill="#dff5ff">Declared Inputs</text>
+    <text x="170" y="180" text-anchor="middle" font-size="15" fill="#a8d8f0">srcs, deps, toolchain, env</text>
+  </g>
+
+  <!-- Node 2: Hash = cache key -->
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+    <rect x="366" y="114" width="212" height="96" rx="14" fill="#183560" stroke="#7de4ff" stroke-width="2"/>
+    <text x="472" y="152" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Hash = Cache Key</text>
+    <text x="472" y="180" text-anchor="middle" font-size="15" fill="#b9e5ff">digest(declared only)</text>
+  </g>
+
+  <!-- Node 3: Cache lookup -->
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+    <rect x="646" y="114" width="184" height="96" rx="14" fill="#183560" stroke="#7de4ff" stroke-width="2"/>
+    <text x="738" y="154" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Cache Hit?</text>
+    <text x="738" y="180" text-anchor="middle" font-size="14" fill="#9ec5e5">local or shared remote</text>
+  </g>
+
+  <!-- Node 4: Reuse cached output -->
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+    <rect x="908" y="114" width="248" height="96" rx="14" fill="#113537" stroke="#4ade80" stroke-width="2"/>
+    <text x="1032" y="152" text-anchor="middle" font-size="20" font-weight="700" fill="#dcfce7">Reuse Output</text>
+    <text x="1032" y="180" text-anchor="middle" font-size="14" fill="#86efac">fast hit if inputs were honest</text>
+  </g>
+
+  <!-- Node 5: Undeclared input (narrower so arrow label has ample margin) -->
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+    <rect x="44" y="308" width="252" height="106" rx="14" fill="#3a202c" stroke="#ff8f6b" stroke-width="2" stroke-dasharray="7 5"/>
+    <text x="170" y="344" text-anchor="middle" font-size="18" font-weight="700" fill="#ffe4d6">Undeclared Input / Drift</text>
+    <text x="170" y="371" text-anchor="middle" font-size="14" fill="#ffbeaa">/usr/include · $HOME · PATH</text>
+    <text x="170" y="394" text-anchor="middle" font-size="14" fill="#ffbeaa">timestamps · locale · host</text>
+  </g>
+
+  <!-- Node 6: Action -->
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+    <rect x="462" y="308" width="212" height="106" rx="14" fill="#132c50" stroke="#5cd9ff" stroke-width="2"/>
+    <text x="568" y="348" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Build Action</text>
+    <text x="568" y="376" text-anchor="middle" font-size="14" fill="#a8d8f0">runs on miss, writes</text>
+    <text x="568" y="396" text-anchor="middle" font-size="14" fill="#a8d8f0">output into cache</text>
+  </g>
+
+  <!-- Node 7: Poisoned / stale hit -->
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+    <rect x="768" y="308" width="388" height="106" rx="14" fill="#3b1d28" stroke="#f87171" stroke-width="2.5"/>
+    <text x="962" y="346" text-anchor="middle" font-size="19" font-weight="700" fill="#fee2e2">Key Unchanged → Stale or Poisoned Hit</text>
+    <text x="962" y="374" text-anchor="middle" font-size="14" fill="#fecaca">No error raised; wrong artifact served locally</text>
+    <text x="962" y="396" text-anchor="middle" font-size="14" fill="#fecaca">or propagated to everyone via shared remote cache</text>
+  </g>
+
+  <!-- Connectors -->
+  <g fill="none" stroke-width="3">
+    <path d="M296 162 H356" stroke="#5cd9ff" marker-end="url(#arr-cyan)"/>
+    <path d="M578 162 H636" stroke="#5cd9ff" marker-end="url(#arr-cyan)"/>
+    <path d="M830 162 H898" stroke="#4ade80" marker-end="url(#arr-green)"/>
+    <path d="M170 210 V260 H530 V298" stroke="#5cd9ff" marker-end="url(#arr-cyan)"/>
+    <path d="M738 210 V260 H604 V298" stroke="#5cd9ff" marker-end="url(#arr-cyan)"/>
+    <path d="M296 361 H452" stroke="#ff8f6b" stroke-dasharray="7 5" marker-end="url(#arr-coral)"/>
+    <path d="M674 361 H758" stroke="#ff8f6b" stroke-dasharray="7 5" marker-end="url(#arr-coral)"/>
+  </g>
+
+  <!-- Edge Labels -->
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">
+    <text x="864" y="149" text-anchor="middle" fill="#86efac">yes</text>
+    <text x="760" y="246" fill="#9ec5e5">no (miss)</text>
+    <text x="378" y="345" text-anchor="middle" fill="#ffbeaa">read, not hashed</text>
+    <text x="716" y="345" text-anchor="middle" fill="#fecaca">drifts</text>
+  </g>
+</svg>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">Render-time Seatbelt profile normalization and denial-probing pipeline</title>
+  <desc id="desc">Pipeline diagram showing five steps to avoid silent Seatbelt failures: start from a deny list, resolve symlinks with realpath, strip the /System/Volumes/Data firmlink prefix, verify path existence and report missing entries instead of writing them silently, and probe expected denials to confirm they fail with EPERM.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a1a31"/>
+      <stop offset="100%" stop-color="#102748"/>
+    </linearGradient>
+    <marker id="arr-c" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M1 1 L10 6 L1 11 Z" fill="#5cd9ff"/>
+    </marker>
+    <marker id="arr-g" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M1 1 L10 6 L1 11 Z" fill="#4ade80"/>
+    </marker>
+    <marker id="arr-o" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M1 1 L10 6 L1 11 Z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="360" rx="16" fill="url(#bg)"/>
+
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+    <text x="600" y="44" text-anchor="middle" font-size="25" font-weight="700" fill="#e6f7ff">Render-Time Normalization &amp; Denial-Probe Pipeline</text>
+    <text x="600" y="70" text-anchor="middle" font-size="14" fill="#9ec5e5">Turn silent Seatbelt rule mismatches into loud render-time warnings and automated pre-run checks</text>
+  </g>
+
+  <!-- Step 1 -->
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+    <rect x="34" y="112" width="168" height="104" rx="12" fill="#132c50" stroke="#5cd9ff" stroke-width="2"/>
+    <text x="118" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="#5cd9ff">STEP 1</text>
+    <text x="118" y="170" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">Deny List</text>
+    <text x="118" y="196" text-anchor="middle" font-size="13" fill="#a8d8f0">expanded on host</text>
+  </g>
+
+  <!-- Step 2 -->
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+    <rect x="242" y="112" width="184" height="104" rx="12" fill="#183560" stroke="#7de4ff" stroke-width="2"/>
+    <text x="334" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="#7de4ff">STEP 2</text>
+    <text x="334" y="170" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">realpath()</text>
+    <text x="334" y="196" text-anchor="middle" font-size="13" fill="#b9e5ff">resolves symlinks</text>
+  </g>
+
+  <!-- Step 3 -->
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+    <rect x="466" y="112" width="218" height="104" rx="12" fill="#183560" stroke="#7de4ff" stroke-width="2"/>
+    <text x="575" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="#7de4ff">STEP 3</text>
+    <text x="575" y="170" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Strip Firmlink Prefix</text>
+    <text x="575" y="196" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#b9e5ff">/System/Volumes/Data</text>
+  </g>
+
+  <!-- Step 4 -->
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+    <rect x="724" y="112" width="194" height="104" rx="12" fill="#183560" stroke="#fbbf24" stroke-width="2"/>
+    <text x="821" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="#fbbf24">STEP 4</text>
+    <text x="821" y="170" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Exists on Host?</text>
+    <text x="821" y="196" text-anchor="middle" font-size="13" fill="#fde68a">yes → write to .sb</text>
+  </g>
+
+  <!-- Step 5 -->
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+    <rect x="958" y="112" width="208" height="104" rx="12" fill="#113537" stroke="#4ade80" stroke-width="2.5"/>
+    <text x="1062" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="#4ade80">STEP 5</text>
+    <text x="1062" y="170" text-anchor="middle" font-size="17" font-weight="700" fill="#dcfce7">Probe Denials</text>
+    <text x="1062" y="196" text-anchor="middle" font-size="13" fill="#86efac">expected read must fail</text>
+  </g>
+
+  <!-- Missing branch -->
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+    <rect x="652" y="266" width="340" height="62" rx="10" fill="#3a2a14" stroke="#fbbf24" stroke-width="2"/>
+    <text x="822" y="294" text-anchor="middle" font-size="15" font-weight="700" fill="#fef3c7">Missing Path → Report Loudly</text>
+    <text x="822" y="315" text-anchor="middle" font-size="13" fill="#fde68a">Never emit a dead rule silently into .sb</text>
+  </g>
+
+  <!-- Arrows -->
+  <g fill="none" stroke-width="3">
+    <path d="M202 164 H232" stroke="#5cd9ff" marker-end="url(#arr-c)"/>
+    <path d="M426 164 H456" stroke="#5cd9ff" marker-end="url(#arr-c)"/>
+    <path d="M684 164 H714" stroke="#5cd9ff" marker-end="url(#arr-c)"/>
+    <path d="M918 164 H948" stroke="#4ade80" marker-end="url(#arr-g)"/>
+    <path d="M821 216 V256" stroke="#fbbf24" marker-end="url(#arr-o)"/>
+  </g>
+
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">
+    <text x="933" y="152" text-anchor="middle" fill="#86efac">yes</text>
+    <text x="838" y="244" fill="#fde68a">no</text>
+  </g>
+</svg>
